@@ -23,6 +23,7 @@ class SelectionTests(unittest.TestCase):
         self.repo = self.directory / "repo"
         self.bin = self.directory / "bin"
         self.bin.mkdir()
+        self.selector = SELECTOR
         self.fixture = self.directory / "releases.json"
         self.env = {
             **os.environ, "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null",
@@ -35,7 +36,7 @@ class SelectionTests(unittest.TestCase):
         gh = self.bin / "gh"
         gh.write_text('''#!/usr/bin/env python3
 import os, pathlib, sys
-assert sys.argv[1:] == ["api", "--paginate", "--slurp", "repos/fixture/vouch/releases?per_page=100"]
+assert sys.argv[1:] == ["api", "--paginate", "--slurp", "repos/" + os.environ["GITHUB_REPOSITORY"] + "/releases?per_page=100"]
 if os.environ.get("FAIL_GH"):
     sys.exit("fixture release API unavailable")
 print(pathlib.Path(os.environ["RELEASE_FIXTURE"]).read_text())
@@ -70,7 +71,7 @@ print(pathlib.Path(os.environ["RELEASE_FIXTURE"]).read_text())
 
     def select(self, pages, expected=None, error=None, **env):
         self.fixture.write_text(json.dumps(pages))
-        result = subprocess.run([str(SELECTOR)], cwd=self.repo, env={**self.env, **env},
+        result = subprocess.run([str(self.selector)], cwd=self.repo, env={**self.env, **env},
                                 capture_output=True, text=True)
         self.assertNotIn("unexpected-compilation", result.stderr)
         if error:
@@ -80,6 +81,21 @@ print(pathlib.Path(os.environ["RELEASE_FIXTURE"]).read_text())
         else:
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout, expected + "\n")
+
+    def test_vouch_bootstrap_and_first_release_rerun(self):
+        self.git("checkout", "-q", "--detach", self.future)
+        self.env["GITHUB_REPOSITORY"] = "hev/vouch"
+        self.select([[]], error="no eligible published stable version tag")
+        # Substitute the disposable annotated tag for the pinned upstream object.
+        self.selector = self.bin / SELECTOR.name
+        pinned = self.git("rev-parse", "refs/tags/v0.5.1")
+        self.selector.write_text(SELECTOR.read_text().replace(
+            "4796cde352760c3818dbc956fc273061bf7517df", pinned))
+        self.selector.chmod(0o755)
+        self.select([[]], "v0.5.1")
+        self.select([[release("v0.6.0")]], "v0.5.1")
+        self.commit()
+        self.select([[release("v0.6.0")]], "v0.6.0")
 
     def test_published_self_falls_back_to_older_release(self):
         self.select([[release("v0.5.1"), release("v0.4.3")]], "v0.4.3")

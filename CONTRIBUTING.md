@@ -78,9 +78,8 @@ scripts/test-browser-relay-package /path/to/vouch-browser-relay /path/to/SHA256S
 
 This checks the shipped helper's hash, commands, private key creation, and
 the extracted gcloud/service setup tools' hashes and CLI help without
-contacting Google or asking for Touch ID. Vouch has no Homebrew tap yet, and
-the release workflow is off until a release signer is configured (see
-[release and recovery](docs/releases.md#publishing-is-off)).
+contacting Google or asking for Touch ID. See [release and recovery](docs/releases.md)
+for signing and publication requirements.
 
 ## Supervised acceptance
 

@@ -154,24 +154,15 @@ consumer filters after restart. See the [compatibility contract](docs/compatibil
 
 ## Maintain the apt repository
 
-Vouch does not publish an apt repository yet; the release workflow is
-switched off until `VOUCH_RELEASES_ENABLED` is set (see
-[release and recovery](docs/releases.md#publishing-is-off)). The rest of this
-section applies once it is.
+Follow the [release prerequisites](docs/releases.md#release-prerequisites).
+Set `APT_SIGNING_PRIVATE_KEY` to the ASCII-armored private signing key
+matching the [archive fingerprint](docs/apt-repository.md). The initial
+key signs directly with its primary key. Protect the secret and backups.
+Keep the separate SSH tag key out of Actions.
 
-Set the repository's Actions secret `APT_SIGNING_PRIVATE_KEY` to the
-ASCII-armored export of the repository signing subkey, with no usable primary
-private key. Set Actions variable `APT_SIGNING_KEY_FINGERPRINT` to the full
-primary fingerprint. Keep protected backups and renew the keys before expiry.
-
-The `github-pages` environment allows deployments from the default branch for
-rebuilds and from `v*` tags for releases. From v0.4.1, the release job also
-uses this APT signer to bind package and checksum hashes to a verified SSH
-source tag in `RELEASE-PROVENANCE.json.asc`. The repository builder verifies
-that signature and source identity before signing an index. It retains
-verified versions from v0.4.1 onward and excludes earlier unsigned-provenance
-packages, drafts and prereleases. See [release and recovery](docs/releases.md)
-for the SSH signer fingerprint, tag creation, rotation and emergency steps.
+The release job signs `RELEASE-PROVENANCE.json.asc`. The repository builder
+verifies that signature, the SSH source tag and the package hashes before
+signing the index. It excludes drafts, prereleases and Oshioki packages.
 
 To rebuild verified releases, run the `release` workflow from the default
 branch with `publish_apt_repository` enabled. This does not create a release;

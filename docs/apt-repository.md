@@ -1,17 +1,11 @@
 # Debian and Ubuntu apt repository
 
-> **Not published yet.** Vouch has no apt repository or archive signing key
-> yet, and the release workflow's publishing jobs are switched off (see
-> [releases](releases.md#publishing-is-off)). Until then, build the `.deb`
-> yourself as described in [installation](install.md#debian-or-ubuntu). The
-> steps below describe the repository as it will work once it exists, at
-> `https://hev.github.io/vouch`. Replace `ARCHIVE_FINGERPRINT` with the
-> published key's fingerprint at that point.
+The Vouch archive for amd64 Debian and Ubuntu is served from
+`https://hev.github.io/vouch/` after the first successful Pages deployment.
+Until then, [build the package locally](install.md#debian-or-ubuntu).
 
-Configure apt to install and update Vouch from
-`https://hev.github.io/vouch`.
-
-Published archive signing fingerprint: **ARCHIVE_FINGERPRINT** (not yet issued).
+The archive and release provenance share this primary signing fingerprint,
+`3786A466C992F44F8B9991ED2CA5537D5B324771`.
 
 ## Install
 
@@ -24,7 +18,7 @@ published fingerprint:
   set -e
   keyring_tmp="$(mktemp)"
   trap 'rm -f "$keyring_tmp"' EXIT
-  expected_fingerprint='ARCHIVE_FINGERPRINT'
+  expected_fingerprint='3786A466C992F44F8B9991ED2CA5537D5B324771'
   curl --fail --show-error --silent --location \
     https://hev.github.io/vouch/vouch-archive-keyring.gpg \
     --output "$keyring_tmp"

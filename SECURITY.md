@@ -8,7 +8,7 @@ Please treat it accordingly.
 Pre-1.0: only the current `main` branch receives security fixes. Once 1.0
 ships, the two most recent minor releases will be supported.
 
-Vouch has not published a release yet. Releases will be signed annotated
+Vouch releases use signed annotated
 tags with package hashes bound to their verified source; the signer,
 rotation and emergency recovery procedures are in the
 [release guide](docs/releases.md). Tags up to v0.5.1 are upstream Oshioki

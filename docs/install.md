@@ -5,7 +5,7 @@ The browser login helper can be used on its own; it does not require sudo setup.
 
 ## macOS
 
-Vouch has no Homebrew tap yet. Build and install from a checkout on an
+Build and install from a checkout on an
 Apple Silicon Mac:
 
 ```sh
@@ -23,9 +23,10 @@ unlocked login keychain.
 
 ## Debian or Ubuntu
 
-Vouch publishes no releases or [apt repository](apt-repository.md) yet.
-Build the amd64 `.deb` with `packaging/build-deb` (the release workflow's
-`build-deb` job shows the steps), then:
+Use the [signed apt repository](apt-repository.md) for amd64 updates.
+For a one-time local install, build the amd64 `.deb` with
+`packaging/build-deb` following the release workflow's `build-deb` job,
+then substitute the package version below.
 
 ```sh
 sudo apt install ./vouch_X.Y.Z_amd64.deb

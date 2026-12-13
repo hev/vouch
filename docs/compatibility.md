@@ -187,7 +187,10 @@ strict ancestor of the checked-out candidate. The selector reads every release
 page and requires full Git history and tags. It excludes the candidate itself,
 future or divergent commits, and unpublished tags (such as the failed `v0.5.0`
 release), so post-publication and historical reruns keep a valid predecessor.
-It fails with a diagnostic when none exists.
+For the first Vouch release and its reruns, the selector also considers
+[Oshioki v0.5.1](https://github.com/epsalmond/oshioki/releases/tag/v0.5.1)
+when the inherited tag matches its pinned object. The upgrade test builds
+that ancestor from source. API errors and missing predecessors fail CI.
 
 For local runs, set `VOUCH_COMPAT_PREV_TAG` explicitly to select a baseline
 when unpublished tags exist. This operator override requires an existing
