@@ -67,7 +67,6 @@ cleanup() {
 }
 trap cleanup EXIT
 
-git fetch --tags --force >/dev/null 2>&1 || true
 git worktree add --detach "$PREV_SRC" "$PREV_TAG"
 
 # Releases up to v0.5.1 were published as Oshioki: the packages, binaries,

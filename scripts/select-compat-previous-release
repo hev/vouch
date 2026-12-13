@@ -8,6 +8,11 @@ import subprocess
 import sys
 
 
+# Published by epsalmond/oshioki before the fork. Pin the annotated tag
+# object so a local or moved tag cannot stand in for that release.
+OSHIOKI_TAG_OBJECT = "4796cde352760c3818dbc956fc273061bf7517df"
+
+
 def command(*args, check=True):
     return subprocess.run(args, check=check, capture_output=True, text=True)
 
@@ -29,6 +34,11 @@ def main():
         if release.get("draft") is False and release.get("prerelease") is False
         and re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", release.get("tag_name", ""))
     }
+    if repository == "hev/vouch":
+        inherited = command("git", "rev-parse", "--verify", "--quiet",
+                            "refs/tags/v0.5.1", check=False)
+        if inherited.stdout.strip() == OSHIOKI_TAG_OBJECT:
+            published.add("v0.5.1")
     # Use the same version ordering as the local upgrade runner. Publication
     # time/order does not make a backfilled old release the newest version.
     tags = command("git", "tag", "--sort=-v:refname").stdout.splitlines()

@@ -27,8 +27,8 @@ scripts/vouch-laptop-setup --local   # builds, bundles Vouch.app, installs
 Then run `sudo true`. The Touch ID sheet and the panel should appear.
 Agent permission prompts are approved with a passkey (Touch ID on a Mac)
 from an enrolled browser; see [harness approvals](docs/harness-approvals.md).
-Vouch has no Homebrew tap or apt repository yet. [Installation](docs/install.md)
-covers source builds and Linux hosts.
+[Installation](docs/install.md) covers source builds and the signed
+[apt repository](docs/apt-repository.md) for Linux hosts.
 
 ## How it works
 

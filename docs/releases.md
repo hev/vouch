@@ -1,22 +1,19 @@
 # Release and recovery
 
-## Publishing is off
+## Release prerequisites
 
-Vouch has not published a release. The `release` workflow's `gate` job runs
-only when the repository is `hev/vouch` and the repository variable
-`VOUCH_RELEASES_ENABLED` is `true`. Every build, release and apt job needs
-`gate`, so with the variable unset nothing is built or published. Tags
-`v0.5.1` and older are upstream Oshioki releases and stay as they are.
+The release workflow runs only in `hev/vouch` with the repository variable
+`VOUCH_RELEASES_ENABLED=true`. Before enabling it, review the
+[SSH policy](../.github/signing/README.md), configure the Actions secret
+`APT_SIGNING_PRIVATE_KEY` and set `APT_SIGNING_KEY_FINGERPRINT` to
+`3786A466C992F44F8B9991ED2CA5537D5B324771`. Configure Pages to deploy from GitHub
+Actions and allow the default branch and release tags in the
+`github-pages` environment.
 
-Before turning publishing on:
-
-1. Add a release signer to [`.github/signing/allowed_signers`](../.github/signing/README.md).
-   It is empty now, so `scripts/verify-release-tag` rejects every tag.
-2. Create the apt and provenance signing key and set the
-   `APT_SIGNING_PRIVATE_KEY` secret and `APT_SIGNING_KEY_FINGERPRINT`
-   variable. Publish the fingerprint in [the apt guide](apt-repository.md).
-3. Enable GitHub Pages (Actions source) for the apt repository.
-4. Set `VOUCH_RELEASES_ENABLED=true`.
+Vouch releases start at v0.6.0. Tags through v0.5.1 belong to upstream
+Oshioki. The first Vouch tag run publishes the verified assets before
+building the [apt repository](apt-repository.md). A manual rebuild needs
+at least one published stable Vouch package.
 
 ## Signing
 
@@ -33,12 +30,13 @@ package/compatibility checks relevant to the release. Submit signed commits
 for review, merge, and confirm the merged commit's signature and tree.
 
 Use the signer in [the committed policy](../.github/signing/README.md). After
-fetching complete history and tags from `hev/vouch`, create a signed
+fetching complete history and tags from `hev/vouch`, set `RELEASE_SSH_KEY`
+to the signing key path. Create a signed
 annotated tag on the exact reviewed main commit, then verify it:
 
 ```sh
 git fetch origin main --tags
-git tag -s vX.Y.Z REVIEWED_COMMIT_SHA -m 'Vouch vX.Y.Z'
+git -c gpg.format=ssh -c user.signingkey="$RELEASE_SSH_KEY" tag -s vX.Y.Z REVIEWED_COMMIT_SHA -m 'Vouch vX.Y.Z'
 scripts/verify-release-tag vX.Y.Z REVIEWED_COMMIT_SHA
 ```
 
@@ -63,9 +61,8 @@ or Apple Developer ID signature. The SSH private signer never enters CI.
 
 APT releases/rebuilds verify this manifest with the configured APT primary
 fingerprint, independently verify the SSH source tag, and then check package
-hashes and metadata before signing the index. Pre-v0.4.1 packages lack this
-binding and are omitted from newly published APT indexes. Their existing
-GitHub releases remain intact. Manual APT rebuild does not authorize a new
+hashes and metadata before signing the index. Only Vouch packages are indexed.
+Manual APT rebuild does not authorize a new
 source release or an unsigned tag.
 
 ## Rotate a key
