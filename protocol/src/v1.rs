@@ -872,7 +872,7 @@ pub fn seal_v1(
         return Err(Error::InvalidRequest("request exceeds 256 KiB".into()));
     }
     device.validate()?;
-    let secret = StaticSecret::random_from_rng(rand::thread_rng());
+    let secret = StaticSecret::random();
     let mut nonce = [0_u8; 12];
     rand::thread_rng().fill_bytes(&mut nonce);
     seal_v1_with_material(raw_request_json, device, &secret, nonce)

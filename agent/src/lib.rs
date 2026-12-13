@@ -445,7 +445,7 @@ impl Identity {
         let identity = Self {
             signer,
             signing,
-            box_secret: StaticSecret::random_from_rng(rng),
+            box_secret: StaticSecret::random(),
             box_secret_ref: None,
             api_token_hash: Sha256::digest(token).into(),
         };
@@ -463,7 +463,7 @@ impl Identity {
         let identity = Self {
             signer,
             signing,
-            box_secret: StaticSecret::random_from_rng(rng),
+            box_secret: StaticSecret::random(),
             box_secret_ref: None,
             api_token_hash: Sha256::digest(token).into(),
         };

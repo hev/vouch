@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - Pending
+
+### Changed
+
+- Vouch uses new executable names, configuration paths and package names.
+  See [installation](docs/install.md) before switching from Oshioki.
+  Installing the macOS archive leaves host activation to a separate setup step.
+
+### Added
+
+- The Mac review panel shows the request beside Touch ID. An optional
+  caller-supplied reason is for display only. Touch ID still authorizes the request.
+- The native agent records approvals in a [local log](docs/mac-approvals.md#approval-log)
+  readable with `vouch log`. A failed log write prevents signature delivery.
+  Arguments and reasons can contain sensitive text. Keep secrets out of both.
+
 ## [0.5.1] - 2026-10-25
 
 This is the first published release of the feature and security changes below.
