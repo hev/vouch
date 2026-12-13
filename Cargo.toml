@@ -19,7 +19,7 @@ members = [
 # dependency in one edit.
 
 [workspace.package]
-version = "0.5.1"
+version = "0.6.0"
 edition = "2024"
 rust-version = "1.88.0"
 repository = "https://github.com/hev/vouch"

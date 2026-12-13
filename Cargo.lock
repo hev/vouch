@@ -2817,7 +2817,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "vouch-agent"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "anyhow",
  "async-nats",
@@ -2843,7 +2843,7 @@ dependencies = [
 
 [[package]]
 name = "vouch-browser-relay"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "anyhow",
  "async-nats",
@@ -2866,7 +2866,7 @@ dependencies = [
 
 [[package]]
 name = "vouch-enclave"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "anyhow",
  "core-foundation",
@@ -2880,7 +2880,7 @@ dependencies = [
 
 [[package]]
 name = "vouch-hook"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "anyhow",
  "base64",
@@ -2907,7 +2907,7 @@ dependencies = [
 
 [[package]]
 name = "vouch-pam"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "libc",
  "serde",
@@ -2916,7 +2916,7 @@ dependencies = [
 
 [[package]]
 name = "vouch-panel"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "objc2",
  "objc2-app-kit",
@@ -2928,7 +2928,7 @@ dependencies = [
 
 [[package]]
 name = "vouch-plugin"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "libc",
  "nix",
@@ -2939,7 +2939,7 @@ dependencies = [
 
 [[package]]
 name = "vouch-protocol"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "base64",
  "chacha20poly1305",
@@ -2957,7 +2957,7 @@ dependencies = [
 
 [[package]]
 name = "vouch-server"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "anyhow",
  "axum",
@@ -2986,7 +2986,7 @@ dependencies = [
 
 [[package]]
 name = "vouch-transport"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "anyhow",
  "async-nats",
